@@ -8,6 +8,11 @@ import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 const LINE =
   `I'm not undecided, I'm in superposition: I both fixed your bug and introduced it, and opening the repo will collapse me into whichever one you check first.`;
 
+// Collapse the superposition before writing: one line, max 280 chars.
+const quantumChars = [...LINE].length;
+if (quantumChars > 280) throw new Error(`too long ${quantumChars}`);
+console.log(`quantum gate ok: ${quantumChars}/280`);
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
